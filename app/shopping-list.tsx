@@ -17,7 +17,12 @@ interface ShoppingCategory
 }
 
 function getVisibleTodos(todos: ShoppingTodo[]) {
-  return todos.filter((todo) => !todo.archived);
+  const activeTodos = todos.filter((todo) => !todo.archived);
+
+  return [
+    ...activeTodos.filter((todo) => !todo.done),
+    ...activeTodos.filter((todo) => todo.done),
+  ];
 }
 
 function createUndoneTodo(

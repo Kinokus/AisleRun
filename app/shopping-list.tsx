@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type {
   CategoryCard,
+  CategoryItemPreview,
   CategoryTodoPreview,
 } from "@/models/category-cards";
 
@@ -19,11 +20,14 @@ function getVisibleTodos(todos: ShoppingTodo[]) {
   return todos.filter((todo) => !todo.archived);
 }
 
-function createUndoneTodo(todo: ShoppingTodo, dateAdded: string): ShoppingTodo {
+function createUndoneTodo(
+  item: Pick<CategoryItemPreview, "id" | "name">,
+  dateAdded: string,
+): ShoppingTodo {
   return {
-    id: `${todo.itemId}-${crypto.randomUUID()}`,
-    itemId: todo.itemId,
-    name: todo.name,
+    id: `${item.id}-${crypto.randomUUID()}`,
+    itemId: item.id,
+    name: item.name,
     done: false,
     dateAdded,
     doneDate: null,
@@ -78,8 +82,39 @@ export default function ShoppingList({
             ...category.todos.map((todo) =>
               todo.id === todoId ? { ...todo, archived: true } : todo,
             ),
-            createUndoneTodo(clickedTodo, now),
+            createUndoneTodo(
+              { id: clickedTodo.itemId, name: clickedTodo.name },
+              now,
+            ),
           ],
+        };
+      }),
+    );
+  }
+
+  function handleRemainingItemClick(categoryId: string, itemId: string) {
+    const now = new Date().toISOString();
+
+    setCategories((currentCategories) =>
+      currentCategories.map((category) => {
+        if (category.id !== categoryId) {
+          return category;
+        }
+
+        const clickedItem = category.remainingItems.find(
+          (item) => item.id === itemId,
+        );
+
+        if (!clickedItem) {
+          return category;
+        }
+
+        return {
+          ...category,
+          todos: [...category.todos, createUndoneTodo(clickedItem, now)],
+          remainingItems: category.remainingItems.filter(
+            (item) => item.id !== itemId,
+          ),
         };
       }),
     );
@@ -137,15 +172,20 @@ export default function ShoppingList({
                 </li>
               ))}
               {category.remainingItems.map((item) => (
-                <li
-                  key={item.id}
-                  className="flex items-center gap-3 rounded-xl bg-zinc-100 px-3 py-2 text-sm text-zinc-500 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-500 dark:ring-zinc-800"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"
-                  />
-                  <span>{item.name}</span>
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleRemainingItemClick(category.id, item.id)
+                    }
+                    className="flex w-full items-center gap-3 rounded-xl bg-zinc-100 px-3 py-2 text-left text-sm text-zinc-500 ring-1 ring-zinc-200 transition hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:bg-zinc-900 dark:text-zinc-500 dark:ring-zinc-800 dark:hover:bg-zinc-800 dark:focus-visible:outline-zinc-50"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"
+                    />
+                    <span>{item.name}</span>
+                  </button>
                 </li>
               ))}
             </ul>

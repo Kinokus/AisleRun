@@ -136,6 +136,18 @@ export default function ShoppingList({
                   </button>
                 </li>
               ))}
+              {category.remainingItems.map((item) => (
+                <li
+                  key={item.id}
+                  className="flex items-center gap-3 rounded-xl bg-zinc-100 px-3 py-2 text-sm text-zinc-500 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-500 dark:ring-zinc-800"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"
+                  />
+                  <span>{item.name}</span>
+                </li>
+              ))}
             </ul>
           </article>
         );

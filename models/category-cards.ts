@@ -3,8 +3,11 @@ import type { Category, ItemToBuy } from "./shopping";
 
 export interface CategoryTodoPreview {
   id: string;
+  itemId: string;
   name: string;
   done: boolean;
+  dateAdded: string;
+  doneDate: string | null;
 }
 
 export interface CategoryCard {
@@ -25,10 +28,13 @@ function buildCategoryCard(category: Category, itemsToBuy: ItemToBuy[]): Categor
     name: category.name,
     totalTodos: categoryTodos.length,
     remainingTodos: categoryTodos.filter(({ done }) => !done).length,
-    todos: categoryTodos.slice(0, 3).map(({ item, done }) => ({
-      id: item.id,
+    todos: categoryTodos.map(({ item, dateAdded, done, doneDate }) => ({
+      id: `${item.id}-${dateAdded}`,
+      itemId: item.id,
       name: item.name,
       done,
+      dateAdded,
+      doneDate,
     })),
   };
 }

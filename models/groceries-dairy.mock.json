@@ -1,0 +1,133 @@
+{
+  "categories": [
+    {
+      "id": "cat-dairy",
+      "name": "Dairy"
+    }
+  ],
+  "items": [
+    {
+      "id": "item-whole-milk",
+      "name": "Whole Milk",
+      "description": "1 gallon whole milk",
+      "category": {
+        "id": "cat-dairy",
+        "name": "Dairy"
+      }
+    },
+    {
+      "id": "item-greek-yogurt",
+      "name": "Greek Yogurt",
+      "description": "Plain Greek yogurt, 32 oz",
+      "category": {
+        "id": "cat-dairy",
+        "name": "Dairy"
+      }
+    },
+    {
+      "id": "item-cheddar-cheese",
+      "name": "Cheddar Cheese",
+      "description": "Sharp cheddar cheese block, 8 oz",
+      "category": {
+        "id": "cat-dairy",
+        "name": "Dairy"
+      }
+    },
+    {
+      "id": "item-unsalted-butter",
+      "name": "Unsalted Butter",
+      "description": "Four-stick pack of unsalted butter",
+      "category": {
+        "id": "cat-dairy",
+        "name": "Dairy"
+      }
+    },
+    {
+      "id": "item-large-eggs",
+      "name": "Large Eggs",
+      "description": "Dozen large eggs",
+      "category": {
+        "id": "cat-dairy",
+        "name": "Dairy"
+      }
+    }
+  ],
+  "itemRecords": [
+    {
+      "id": "item-whole-milk",
+      "name": "Whole Milk",
+      "description": "1 gallon whole milk",
+      "categoryId": "cat-dairy"
+    },
+    {
+      "id": "item-greek-yogurt",
+      "name": "Greek Yogurt",
+      "description": "Plain Greek yogurt, 32 oz",
+      "categoryId": "cat-dairy"
+    },
+    {
+      "id": "item-cheddar-cheese",
+      "name": "Cheddar Cheese",
+      "description": "Sharp cheddar cheese block, 8 oz",
+      "categoryId": "cat-dairy"
+    },
+    {
+      "id": "item-unsalted-butter",
+      "name": "Unsalted Butter",
+      "description": "Four-stick pack of unsalted butter",
+      "categoryId": "cat-dairy"
+    },
+    {
+      "id": "item-large-eggs",
+      "name": "Large Eggs",
+      "description": "Dozen large eggs",
+      "categoryId": "cat-dairy"
+    }
+  ],
+  "itemsToBuy": [
+    {
+      "item": {
+        "id": "item-whole-milk",
+        "name": "Whole Milk",
+        "description": "1 gallon whole milk",
+        "category": {
+          "id": "cat-dairy",
+          "name": "Dairy"
+        }
+      },
+      "dateAdded": "2026-05-12T06:03:00.000Z",
+      "done": false,
+      "doneDate": null
+    },
+    {
+      "item": {
+        "id": "item-cheddar-cheese",
+        "name": "Cheddar Cheese",
+        "description": "Sharp cheddar cheese block, 8 oz",
+        "category": {
+          "id": "cat-dairy",
+          "name": "Dairy"
+        }
+      },
+      "dateAdded": "2026-05-12T06:05:00.000Z",
+      "done": true,
+      "doneDate": "2026-05-12T07:15:00.000Z",
+      "donePrice": 4.99
+    }
+  ],
+  "itemToBuyRecords": [
+    {
+      "itemId": "item-whole-milk",
+      "dateAdded": "2026-05-12T06:03:00.000Z",
+      "done": false,
+      "doneDate": null
+    },
+    {
+      "itemId": "item-cheddar-cheese",
+      "dateAdded": "2026-05-12T06:05:00.000Z",
+      "done": true,
+      "doneDate": "2026-05-12T07:15:00.000Z",
+      "donePrice": 4.99
+    }
+  ]
+}
